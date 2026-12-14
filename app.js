@@ -13,7 +13,6 @@
   const BOOKABLE_DAYS = 60;
   const LARGE_EXTRA = 300;
   const SEASONAL_START = "2026-12-01";   // 限定ボウルの販売開始日
-  const SLIDE_MS = 5000;                  // styles.css の progress と同じ時間
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -83,68 +82,13 @@
 
   /* ---------- ヘッダーの色 ---------- */
   const header = $("#header");
-  const hero = $("#top");
-  const themeMeta = $('meta[name="theme-color"]');
   function paintHeader() {
     const scrolled = window.scrollY > 8;
     header.classList.toggle("is-scrolled", scrolled);
-    header.dataset.color = hero.dataset.color;
   }
   addEventListener("scroll", paintHeader, { passive: true });
+  paintHeader();
 
-  /* ---------- 最初の画面のボウル切り替え ---------- */
-  const slides = $$("#stage img");
-  const picks = $$(".pick");
-  const toggle = $("#slideToggle");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let current = 0;
-  let timer = null;
-
-  function showSlide(index) {
-    current = index;
-    const id = slides[index].dataset.slide;
-    const bowl = bowls.get(id);
-    slides.forEach((img, i) => {
-      img.classList.toggle("is-current", i === index);
-      img.setAttribute("aria-hidden", String(i !== index));
-    });
-    picks.forEach((p) => p.setAttribute("aria-pressed", String(p.dataset.pick === id)));
-    hero.dataset.color = id;
-    $("#heroName").textContent = bowl.name;
-    $("#heroPrice").textContent = yen(bowl.price);
-    $("#heroTag").href = `#bowl-${id}`;
-    paintHeader();
-    themeMeta.content = getComputedStyle(document.documentElement).getPropertyValue(`--${id}`).trim();
-  }
-
-  function schedule() {
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      if (!document.hidden) showSlide((current + 1) % slides.length);
-      schedule();
-    }, SLIDE_MS);
-  }
-  function setPlaying(playing) {
-    clearTimeout(timer);
-    timer = null;
-    hero.classList.remove("is-playing");
-    if (playing) {
-      void hero.offsetWidth;                 // 進み具合の線を最初から
-      hero.classList.add("is-playing");
-      schedule();
-    }
-    toggle.classList.toggle("is-paused", !playing);
-    toggle.setAttribute("aria-label", playing ? "ボウルの自動切り替えを止める" : "ボウルの自動切り替えを再開する");
-  }
-  picks.forEach((p) => p.addEventListener("click", () => {
-    setPlaying(false);                       // 自分で選んだら、そのまま止める
-    showSlide(slides.findIndex((s) => s.dataset.slide === p.dataset.pick));
-  }));
-  toggle.addEventListener("click", () => setPlaying(timer === null));
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && timer !== null) setPlaying(true); });
-  reduced.addEventListener("change", () => setPlaying(!reduced.matches));
-  showSlide(0);
-  setPlaying(!reduced.matches);
 
   /* ---------- 金額の確認 ---------- */
   const calc = $("#calc");

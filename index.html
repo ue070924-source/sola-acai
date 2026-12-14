@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SOLA AÇAÍ（ソラ アサイー）｜代々木公園駅から徒歩3分のアサイーボウル専門店</title>
   <meta name="description" content="代々木公園駅1番出口から徒歩3分のアサイーボウル専門店。朝8時から18時まで、水曜定休。アサイーボウルは4種類で1,480円から。支払いはキャッシュレスのみ。（架空の店の制作見本）">
-  <meta name="theme-color" content="#f5c6c0">
+  <meta name="theme-color" content="#fbf6ee">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%233b1344'/%3E%3Cpath d='M7 25L25 7' stroke='%23e0475a' stroke-width='5'/%3E%3Cpath d='M11 31L31 11' stroke='%23f7e3a1' stroke-width='5'/%3E%3Cpath d='M18 34L34 18' stroke='%23e3a45c' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="././bowl-classic.webp">
+  <link rel="preload" as="image" href="././front.jpg">
   <link rel="stylesheet" href="./styles.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -51,46 +51,37 @@
 
   <main id="main">
     <!-- 最初の画面 -->
-    <section class="hero" id="top" data-color="classic">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <figure class="hero-photo">
+        <img src="././front.jpg" width="1200" height="896" fetchpriority="high" alt="白い建物の1階にある店の入口。木の扉の前にオリーブの鉢植えが並ぶ">
+      </figure>
+
       <div class="hero-text">
-        <h1><span>朝8時に開く、</span><span>アサイーボウルの</span><span>専門店</span></h1>
-        <p class="hero-lead"><span class="nw">代々木公園駅の1番出口から</span><span class="nw">歩いて3分。</span><br>ボウルは4種類で、1,480円からです。</p>
-        <div class="hero-actions">
-          <button type="button" class="btn btn-lg hero-reserve" data-reserve>席を予約する</button>
-          <a class="btn btn-lg btn-line" href="#menu">4種類の中身を見る</a>
-        </div>
+        <p class="hero-kicker">代々木公園駅から歩いて3分</p>
+        <h1 id="hero-title"><span class="nw">朝8時に開く、</span><span class="nw">アサイーボウルの店です</span></h1>
+        <p class="hero-lead">アサイーとバナナだけを、毎朝店で混ぜています。氷と砂糖は入れません。店内16席と、ペットと座れるテラスが2卓あります。</p>
+        <dl class="hero-hours">
+          <div><dt>営業</dt><dd>8:00〜18:00<small>ラストオーダー 17:30</small></dd></div>
+          <div><dt>定休日</dt><dd>水曜日</dd></div>
+        </dl>
         <p class="open-status" id="openStatus" hidden></p>
+        <div class="hero-actions">
+          <button type="button" class="btn hero-reserve" data-reserve>席を予約する</button>
+          <a class="hero-link" href="#access">地図と行き方</a>
+        </div>
         <p class="hero-note">架空の店の見本サイトです。予約は送信されません。</p>
       </div>
 
-      <div class="stage">
-        <div class="stage-bowls" id="stage">
-          <img class="is-current" data-slide="classic" src="././bowl-classic.webp" width="1100" height="1100" alt="いちご、バナナ、ブルーベリー、グラノーラを斜めに並べたアサイーボウル">
-          <img data-slide="cacao" src="././bowl-cacao.webp" width="1100" height="1100" alt="ピーナッツバターをかけ、バナナとアーモンドとカカオニブをのせたアサイーボウル" aria-hidden="true">
-          <img data-slide="greek" src="././bowl-greek.webp" width="1100" height="1100" alt="水切りヨーグルトにラズベリー、いちじく、巣みつ、ピスタチオをのせたアサイーボウル" aria-hidden="true">
-          <img data-slide="tropical" src="././bowl-tropical.webp" width="1100" height="1100" alt="マンゴー、キウイ、ドラゴンフルーツ、パッションフルーツをのせたアサイーボウル" aria-hidden="true">
-        </div>
-        <a class="stage-tag" id="heroTag" href="#bowl-classic">
-          <span class="stage-name" id="heroName">ソラ・クラシック</span>
-          <span class="stage-price" id="heroPrice">1,480円</span>
-        </a>
-      </div>
-
-      <div class="picker" id="picker" role="group" aria-label="表示するボウルを選ぶ">
-        <button type="button" class="pick" data-pick="classic" aria-pressed="true">
-          <img src="././bowl-classic-s.webp" width="320" height="320" alt=""><span><b>ソラ・クラシック</b><em>1,480円</em></span><i aria-hidden="true"></i>
-        </button>
-        <button type="button" class="pick" data-pick="cacao" aria-pressed="false">
-          <img src="././bowl-cacao-s.webp" width="320" height="320" alt=""><span><b>カカオニブ＆<wbr>ピーナッツバター</b><em>1,580円</em></span><i aria-hidden="true"></i>
-        </button>
-        <button type="button" class="pick" data-pick="greek" aria-pressed="false">
-          <img src="././bowl-greek-s.webp" width="320" height="320" alt=""><span><b>グリークヨーグルト<wbr>＆ベリー</b><em>1,620円</em></span><i aria-hidden="true"></i>
-        </button>
-        <button type="button" class="pick" data-pick="tropical" aria-pressed="false">
-          <img src="././bowl-tropical-s.webp" width="320" height="320" alt=""><span><b>トロピカル・<wbr>サンライズ</b><em>1,650円</em></span><i aria-hidden="true"></i>
-        </button>
-        <button type="button" class="pause" id="slideToggle" aria-label="ボウルの自動切り替えを止める"><span aria-hidden="true"></span></button>
-      </div>
+      <aside class="hero-menu" aria-labelledby="hero-menu-title">
+        <h2 id="hero-menu-title">ボウル <span>標準 250g</span></h2>
+        <ul>
+          <li><a href="#bowl-classic"><img src="././bowl-classic-s.webp" width="320" height="320" alt=""><span>ソラ・クラシック</span><b>1,480円</b></a></li>
+          <li><a href="#bowl-cacao"><img src="././bowl-cacao-s.webp" width="320" height="320" alt=""><span>カカオニブ＆<wbr>ピーナッツバター</span><b>1,580円</b></a></li>
+          <li><a href="#bowl-greek"><img src="././bowl-greek-s.webp" width="320" height="320" alt=""><span>グリークヨーグルト＆<wbr>ベリー</span><b>1,620円</b></a></li>
+          <li><a href="#bowl-tropical"><img src="././bowl-tropical-s.webp" width="320" height="320" alt=""><span>トロピカル・サンライズ</span><b>1,650円</b></a></li>
+        </ul>
+        <p>大きめ350gは300円増し。価格はすべて税込です。</p>
+      </aside>
     </section>
 
     <a class="strip" href="#news">
